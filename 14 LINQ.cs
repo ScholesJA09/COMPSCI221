@@ -17,7 +17,7 @@
             // Print all albums released in the 1970s
             Console.WriteLine("\nAlbums Released in the 1970s:");
 
-            albums.Where(a => a.Year >= 1970 && a.Year < 1980) //returns albums that fir predicate, still does not change original
+            albums.Where(a => a.Year >= 1970 && a.Year < 1980) //returns albums that fit predicate, still does not change original
                 .ToList()
                 .ForEach(Console.WriteLine);
 
@@ -33,20 +33,44 @@
             // Print the number of albums released by The Beatles
             Console.WriteLine("\nNumber of Albums by The Beatles");
 
+            //.Count() - returns how many elements satisfy the condition in predicate form
+            Console.WriteLine(albums.Count(a => a.Artist == "The Beatles"));
+
             // Print the average release year of all albums in the rock genre
             Console.WriteLine("\nAverage release year of albums in the Rock genre: ");
+
+            Console.WriteLine(albums.Where(a => a.Genre == Genre.Rock)
+                .Average(a => a.Year)); //return average of rock genre albums by year
 
             // Print the longest album title
             Console.WriteLine("\nLongest album title:");
 
+            //returns maximum value according to specified key selector
+            Console.WriteLine(albums.MaxBy(a => a.Title.Length).Title);
+
             // Print the shortest album title
             Console.WriteLine("\nShortest album title:");
+
+            //returns minimum value according to specified key selector
+            Console.WriteLine(albums.MinBy(a => a.Title.Length).Title);
 
             // Print the 5 most recent rock albums with the word 'love' in the title, sorted by rank
             Console.WriteLine("\n5 most recent rock albums with the word 'Love' in the title sorted by rank: ");
 
+            albums.Where(a => a.Genre == Genre.Rock && a.Title.Contains("Love")) //filter all albums with rock and "Love"
+                .OrderByDescending(a => a.Year) //sort by year recent
+                .Take(5) //take 5 most recent
+                .OrderBy(a => a.Rank) //order those by rank
+                .ToList()
+                .ForEach(Console.WriteLine);
+
             // Print all albums sorted by artist and then by release year
             Console.WriteLine("\nAlbums sorted by artist then year:");
+
+            albums.OrderBy(a => a.Artist)
+                .ThenBy(a => a.Year) //subsequent ordering of elements
+                .ToList()
+                .ForEach(Console.WriteLine);
         }
 
         private static IEnumerable<Album> LoadAlbumsFromFile(string v)

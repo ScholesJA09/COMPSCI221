@@ -21,6 +21,7 @@
     <Compile Remove="11 Collections.cs" />
     <Compile Remove="12 Delegates.cs" />
     <Compile Remove="13 LambdaExpressions.cs" />
+    <Compile Remove="14 LINQ.cs" />
     <Compile Remove="Album.cs" />
     <Compile Remove="Animal.cs" />
     <Compile Remove="Bird.cs" />
